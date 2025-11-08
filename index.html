@@ -1,0 +1,472 @@
+<!-- Chosen Palette: Calm Neutral Blue -->
+<!-- Application Structure Plan: J'ai conçu une SPA (Single Page Application) avec une navigation par onglets (Synthèse, Parccours Détaillé, Compétences, À Propos). Cette structure a été choisie au lieu d'un défilement linéaire (type CV) pour permettre aux recruteurs de cibler immédiatement l'information qui les intéresse (ex: un recruteur Shopify peut ignorer le détail du data entry). L'onglet 'Synthèse' agit comme un 'dashboard', mettant en avant la double-compétence (Shopify vs Data) via un graphique radar. Les onglets suivants permettent une exploration détaillée (drill-down) du parcours via un accordéon interactif et des compétences via des listes et un graphique. Le flux utilisateur est donc : 1. Synthèse (Accueil) -> 2. Exploration ciblée (Onglets) -> 3. Info de support (À Propos). -->
+<!-- Visualization & Content Choices: 1. Synthèse Double-Profil (Accueil) -> Objectif: Comparer -> Viz: Graphique Radar (Chart.js/Canvas) -> Interaction: Survol (Tooltips) -> Justification: Visualise l'équilibre des compétences e-commerce et data, plus impactant qu'une liste. 2. Expériences Pro (Parcours) -> Objectif: Organiser/Informer -> Viz: Accordéon (HTML/Tailwind/JS) -> Interaction: Clic (Ouvrir/Fermer) -> Justification: Évite un mur de texte, permet le drill-down ciblé. 3. Compétences Langues (Compétences) -> Objectif: Informer -> Viz: Graphique à Barres Horizontal (Chart.js/Canvas) -> Interaction: Survol (Tooltips) -> Justification: Représentation visuelle simple et claire des niveaux. 4. Compétences Techniques (Compétences) -> Objectif: Organiser -> Viz: Listes de Badges (HTML/Tailwind) -> Interaction: Statique -> Justification: Méthode moderne et lisible pour lister les technologies. 5. Contacts (Header) -> Objectif: Informer -> Viz: Texte + Unicode (HTML) -> Interaction: Statique -> Justification: Évite les fichiers SVG/images. -->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV Interactif - RAZAFIMAHALEO A. Feno Fitiavana</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .nav-tab {
+                @apply py-3 px-4 font-medium text-sm border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 transition-colors duration-200 cursor-pointer;
+            }
+            .nav-tab.active-tab {
+                @apply border-blue-600 text-blue-700;
+            }
+            .content-section {
+                @apply p-4 sm:p-6 bg-white rounded-b-lg;
+            }
+            .badge {
+                @apply bg-blue-100 text-blue-800 text-xs font-medium px-3 py-1 rounded-full;
+            }
+            .accordion-button {
+                @apply w-full text-left p-4 bg-gray-100 hover:bg-gray-200 rounded-lg focus:outline-none transition-colors duration-200 flex justify-between items-center;
+            }
+            .accordion-button.active {
+                @apply bg-blue-100;
+            }
+            .accordion-content {
+                @apply p-4 bg-white border border-gray-100 rounded-b-lg;
+            }
+            .chart-container {
+                position: relative;
+                width: 100%;
+                margin-left: auto;
+                margin-right: auto;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans leading-relaxed text-gray-800">
+
+    <div class="container mx-auto p-4 sm:p-6 md:p-10 max-w-6xl">
+        <div class="bg-white shadow-xl rounded-lg overflow-hidden">
+            
+            <header class="p-6 md:p-8 bg-white border-b border-gray-200">
+                <h1 class="text-3xl md:text-4xl font-bold text-blue-800">RAZAFIMAHALEO Andrianomenjanahary Feno Fitiavana</h1>
+                <p class="text-xl md:text-2xl text-gray-700 mt-2">Shopify Product Page Maker | Expert en Traitement de Données (9 ans)</p>
+                <div class="flex flex-wrap gap-x-6 gap-y-2 text-gray-600 mt-4 text-sm">
+                    <span class="flex items-center">
+                        <span class="mr-2 text-lg">📧</span>
+                        feno.virtualassistant@gmail.com
+                    </span>
+                    <span class="flex items-center">
+                        <span class="mr-2 text-lg">📞</span>
+                        034 08 599 24
+                    </span>
+                </div>
+            </header>
+
+            <div class="border-b border-gray-200 bg-gray-50 px-4 sm:px-6">
+                <nav class="-mb-px flex flex-wrap" id="main-nav">
+                    <button data-target="accueil" class="nav-tab active-tab">Synthèse</button>
+                    <button data-target="parcours" class="nav-tab">Parcours Détaillé</button>
+                    <button data-target="competences" class="nav-tab">Compétences</button>
+                    <button data-target="apropos" class="nav-tab">À Propos</button>
+                </nav>
+            </div>
+
+            <main id="content-container">
+                
+                <div id="accueil" class="content-section">
+                    <h2 class="text-2xl font-semibold text-blue-700 mb-4">Une Double Expertise à Votre Service</h2>
+                    <p class="mb-6 text-gray-600">
+                        Cette section de synthèse vous offre une vue d'ensemble de mon profil unique. J'allie la **rigueur analytique** de 9 ans d'expérience en traitement de données et dématérialisation comptable à la **dynamique commerciale** de la gestion e-commerce sur Shopify. Le graphique ci-dessous illustre l'équilibre de ces compétences clés, de la technique pure à l'optimisation pour la conversion.
+                    </p>
+                    <div class="chart-container" style="max-width: 500px; height: 350px; max-height: 400px;">
+                        <canvas id="radarChart"></canvas>
+                    </div>
+                </div>
+
+                <div id="parcours" class="content-section hidden">
+                    <h2 class="text-2xl font-semibold text-blue-700 mb-4">Parcours Professionnel Détaillé</h2>
+                    <p class="mb-6 text-gray-600">
+                        Mon parcours s'étend sur plus de 9 ans, débutant par une expertise profonde en traitement de documents à grande échelle et évoluant vers la gestion technique et marketing de plateformes e-commerce. Cliquez sur chaque expérience pour découvrir le détail de mes missions.
+                    </p>
+                    <div id="accordion-container" class="space-y-4">
+                        
+                        <div>
+                            <h3 id="acc-btn-1">
+                                <button data-accordion-target="acc-content-1" class="accordion-button">
+                                    <span class="font-medium text-gray-800">Product Page Maker Shopify (Freelance)</span>
+                                    <span class="text-sm text-gray-600">Depuis Sept. 2025</span>
+                                </button>
+                            </h3>
+                            <div id="acc-content-1" class="accordion-content hidden">
+                                <ul class="list-disc list-inside space-y-2 text-gray-700">
+                                    <li>Création et mise en ligne de pages produits (titres, descriptions, tags, collections, variants...).</li>
+                                    <li>Rédaction persuasive (copywriting) : fiches produits orientées bénéfices, hooks, CTA, garanties.</li>
+                                    <li>Intégration d'assets visuels : retouche, redimensionnement, optimisation (poids, lazy loading).</li>
+                                    <li>Configuration technique : variantes (taille/couleur), bundles (Kaching Bundle), upsells, metafields.</li>
+                                    <li>Design & layout : assemblage de blocs (GemPages, Instant), mise en page responsive, badges de confiance.</li>
+                                    <li>QA & conformité : vérification ergonomie mobile, liens, prix, SEO technique (canonical, hreflang).</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3 id="acc-btn-2">
+                                <button data-accordion-target="acc-content-2" class="accordion-button">
+                                    <span class="font-medium text-gray-800">Opérateur de Saisie de Données (Cap IDOCUS)</span>
+                                    <span class="text-sm text-gray-600">Déc. 2024 - Fév. 2025</span>
+                                </button>
+                            </h3>
+                            <div id="acc-content-2" class="accordion-content hidden">
+                                <p class="font-semibold mb-2 text-gray-700">Société leader en dématérialisation comptable.</p>
+                                <ul class="list-disc list-inside space-y-2 text-gray-700">
+                                    <li>Saisie de factures et divers documents comptables (N° facture, date, montants HT/TTC, TVA, fournisseur...).</li>
+                                    <li>Contrôle qualité image : rotation, découpe, lisibilité.</li>
+                                    <li>Tri des pièces : typage des documents comptabilisables et non comptabilisable sur le logiciel.</li>
+                                    <li>Respect des cadences et qualités requises.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3 id="acc-btn-3">
+                                <button data-accordion-target="acc-content-3" class="accordion-button">
+                                    <span class="font-medium text-gray-800">Opérateur de Traitement de Données (Jouve / Luminess)</span>
+                                    <span class="text-sm text-gray-600">Avril 2012 - Oct. 2021</span>
+                                </button>
+                            </h3>
+                            <div id="acc-content-3" class="accordion-content hidden">
+                                <ul class="list-disc list-inside space-y-2 text-gray-700">
+                                    <li>Projets PDF et EPUB : découpage, traitement d'images, segmentation.</li>
+                                    <li>Structuration et indexation de données (titres, sommaires, mentions légales, ISBN).</li>
+                                    <li>Balisage XML et HTML du livre (titres, chapitres, paragraphes, liens hypertextes, footnotes).</li>
+                                    <li>Correction de texte après traitement OCR.</li>
+                                    <li>Projet BNF (Ouvrage & Presses) : numérisation, segmentation, OCR, contrôle qualité.</li>
+                                    <li>Projet NUMACT : numérisation d'actes d'état civil, saisie et indexation.</li>
+                                    <li>Projet PSA AUTOMOBILE : saisie de factures avec cadence et qualité requise.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div id="competences" class="content-section hidden">
+                    <h2 class="text-2xl font-semibold text-blue-700 mb-4">Compétences Techniques et Outils</h2>
+                    <p class="mb-6 text-gray-600">
+                        Voici un aperçu des outils et technologies que je maîtrise, de l'écosystème e-commerce aux plateformes de traitement de données, en passant par les outils bureautiques essentiels.
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4">Niveaux de Langue</h3>
+                            <div class="chart-container" style="height: 200px; max-height: 250px;">
+                                <canvas id="langChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4">E-commerce & Web</h3>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="badge">Shopify</span>
+                                <span class="badge">GemPages / Instant</span>
+                                <span class="badge">Kaching Bundle</span>
+                                <span class="badge">Metafields</span>
+                                <span class="badge">Copywriting</span>
+                                <span class="badge">SEO Technique</span>
+                                <span class="badge">Optimisation d'Images</span>
+                            </div>
+                        </div>
+
+                        <div class="md:col-span-2">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4">Dématérialisation & Données</h3>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="badge">Outils de GED</span>
+                                <span class="badge">OCR (Correction)</span>
+                                <span class="badge">XML</span>
+                                <span class="badge">HTML</span>
+                                <span class="badge">Métadonnées</span>
+                                <span class="badge">Indexation</span>
+                                <span class="badge">Contrôle Qualité</span>
+                                <span class="badge">Saisie Comptable</span>
+                            </div>
+                        </div>
+
+                        <div class="md:col-span-2">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4">Outils Numériques & Bureautique</h3>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="badge">Microsoft Word</span>
+                                <span class="badge">Microsoft Excel</span>
+                                <span class="badge">Microsoft Outlook</span>
+                                <span class="badge">Google Workspace</span>
+                                <span class="badge">Canva</span>
+                                <span class="badge">Photoshop (Bases)</span>
+                                <span class="badge">TinyPNG</span>
+                                <span class="badge">Trello</span>
+                                <span class="badge">Notion</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="apropos" class="content-section hidden">
+                    <h2 class="text-2xl font-semibold text-blue-700 mb-4">Atouts Personnels et Formation</h2>
+                    <p class="mb-6 text-gray-600">
+                        Au-delà des compétences techniques, ma fiabilité et mon approche proactive sont des atouts essentiels. Cette section présente les qualités personnelles qui soutiennent mon travail, ainsi que ma formation académique.
+                    </p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4">Atouts Personnels</h3>
+                            <ul class="list-disc list-inside space-y-2 text-gray-700">
+                                <li>Honnête et intègre</li>
+                                <li>Bonne capacité d'analyse et de synthèse</li>
+                                <li>Rigueur</li>
+                                <li>Esprit d'équipe</li>
+                                <li>Capacité d'organisation et d'adaptation</li>
+                                <li>Proactif et autonome</li>
+                                <li>À l'aise avec les outils (CRM, Shopify...)</li>
+                                <li>Capacité à prioriser et gérer plusieurs dossiers</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4">Diplômes et Formations</h3>
+                            <ul class="space-y-3 text-gray-700">
+                                <li>
+                                    <span class="font-medium">2020: Niveau L1 - Gestion</span>
+                                    <span class="block text-sm text-gray-600">Centre National de Télé-Enseignement de Madagascar</span>
+                                </li>
+                                <li>
+                                    <span class="font-medium">2011: BACC</span>
+                                </li>
+                                <li>
+                                    <span class="font-medium">2008: BEPC</span>
+                                </li>
+                                <li>
+                                    <span class="font-medium">2004: CEPE</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <script>
+        let radarChartInstance = null;
+        let langChartInstance = null;
+        
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const radarData = {
+                labels: [
+                    'Gestion E-commerce (Shopify)',
+                    'Copywriting & Conversion',
+                    'SEO & Technique Web',
+                    'Contrôle Qualité (Comptable)',
+                    'Structuration (XML/HTML)',
+                    'Saisie & Indexation'
+                ],
+                datasets: [{
+                    label: 'Niveau d\'expertise',
+                    data: [90, 85, 80, 95, 90, 85],
+                    fill: true,
+                    backgroundColor: 'rgba(37, 99, 235, 0.2)',
+                    borderColor: 'rgb(37, 99, 235)',
+                    pointBackgroundColor: 'rgb(37, 99, 235)',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: 'rgb(37, 99, 235)'
+                }]
+            };
+
+            const radarOptions = {
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        angleLines: {
+                            color: 'rgba(0, 0, 0, 0.1)'
+                        },
+                        grid: {
+                            color: 'rgba(0, 0, 0, 0.1)'
+                        },
+                        pointLabels: {
+                            font: {
+                                size: 10
+                            },
+                            color: '#333'
+                        },
+                        ticks: {
+                            display: false,
+                            beginAtZero: true,
+                            min: 0,
+                            max: 100,
+                            stepSize: 20
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            };
+
+            const langData = {
+                labels: ['Malagasy', 'Français', 'Anglais'],
+                datasets: [{
+                    label: 'Niveau',
+                    data: [100, 100, 50],
+                    backgroundColor: [
+                        'rgba(37, 99, 235, 0.7)',
+                        'rgba(37, 99, 235, 0.7)',
+                        'rgba(219, 234, 254, 0.7)'
+                    ],
+                    borderColor: [
+                        'rgb(37, 99, 235)',
+                        'rgb(37, 99, 235)',
+                        'rgb(191, 219, 254)'
+                    ],
+                    borderWidth: 1
+                }]
+            };
+
+            const langOptions = {
+                indexAxis: 'y',
+                maintainAspectRatio: false,
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        max: 100,
+                        ticks: {
+                            callback: function(value) {
+                                if (value === 50) return 'Moyen';
+                                if (value === 100) return 'Excellent';
+                                return '';
+                            }
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                }
+            };
+
+            const tabContainer = document.getElementById('main-nav');
+            const contentContainer = document.getElementById('content-container');
+            const tabs = tabContainer.querySelectorAll('.nav-tab');
+            const sections = contentContainer.querySelectorAll('.content-section');
+
+            tabContainer.addEventListener('click', (e) => {
+                const clickedTab = e.target.closest('.nav-tab');
+                if (!clickedTab) return;
+
+                const targetId = clickedTab.dataset.target;
+
+                tabs.forEach(tab => {
+                    tab.classList.remove('active-tab');
+                });
+                clickedTab.classList.add('active-tab');
+
+                sections.forEach(section => {
+                    if (section.id === targetId) {
+                        section.classList.remove('hidden');
+                    } else {
+                        section.classList.add('hidden');
+                    }
+                });
+                
+                if (radarChartInstance) {
+                    radarChartInstance.destroy();
+                    radarChartInstance = null;
+                }
+                if (langChartInstance) {
+                    langChartInstance.destroy();
+                    langChartInstance = null;
+                }
+
+                if (targetId === 'accueil') {
+                    initRadarChart();
+                } else if (targetId === 'competences') {
+                    initLangChart();
+                }
+            });
+
+            const accordionContainer = document.getElementById('accordion-container');
+            accordionContainer.addEventListener('click', (e) => {
+                const clickedButton = e.target.closest('.accordion-button');
+                if (!clickedButton) return;
+                
+                const targetContentId = clickedButton.dataset.accordionTarget;
+                const targetContent = document.getElementById(targetContentId);
+
+                const isActive = clickedButton.classList.contains('active');
+
+                accordionContainer.querySelectorAll('.accordion-button').forEach(btn => {
+                    if (btn !== clickedButton) {
+                        btn.classList.remove('active');
+                    }
+                });
+                accordionContainer.querySelectorAll('.accordion-content').forEach(content => {
+                    if (content.id !== targetContentId) {
+                        content.classList.add('hidden');
+                    }
+                });
+
+                if (!isActive) {
+                    clickedButton.classList.add('active');
+                    targetContent.classList.remove('hidden');
+                } else {
+                    clickedButton.classList.remove('active');
+                    targetContent.classList.add('hidden');
+                }
+            });
+
+            
+            function initRadarChart() {
+                const ctx = document.getElementById('radarChart');
+                if (radarChartInstance) {
+                    radarChartInstance.destroy();
+                }
+                
+                if (ctx) { 
+                    radarChartInstance = new Chart(ctx.getContext('2d'), {
+                        type: 'radar',
+                        data: radarData,
+                        options: radarOptions
+                    });
+                }
+            }
+            
+            function initLangChart() {
+                const ctx = document.getElementById('langChart');
+                if (langChartInstance) {
+                    langChartInstance.destroy();
+                }
+                
+                if (ctx) {
+                    langChartInstance = new Chart(ctx.getContext('2d'), {
+                        type: 'bar',
+                        data: langData,
+                        options: langOptions
+                    });
+                }
+            }
+
+            initRadarChart();
+            
+            const firstAccordionBtn = document.querySelector('#acc-btn-1 button');
+            if(firstAccordionBtn) {
+                firstAccordionBtn.classList.add('active');
+                const firstAccordionContent = document.getElementById(firstAccordionBtn.dataset.accordionTarget);
+                if(firstAccordionContent) {
+                    firstAccordionContent.classList.remove('hidden');
+                }
+            }
+        });
+    </script>
+</body>
+</html>
