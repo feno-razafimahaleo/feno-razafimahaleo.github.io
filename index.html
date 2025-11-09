@@ -1,13 +1,39 @@
 <!-- Chosen Palette: Calm Neutral Blue -->
-<!-- Application Structure Plan: J'ai conçu une SPA (Single Page Application) avec une navigation par onglets (Synthèse, Parccours Détaillé, Compétences, À Propos). Cette structure a été choisie au lieu d'un défilement linéaire (type CV) pour permettre aux recruteurs de cibler immédiatement l'information qui les intéresse (ex: un recruteur Shopify peut ignorer le détail du data entry). L'onglet 'Synthèse' agit comme un 'dashboard', mettant en avant la double-compétence (Shopify vs Data) via un graphique radar. Les onglets suivants permettent une exploration détaillée (drill-down) du parcours via un accordéon interactif et des compétences via des listes et un graphique. Le flux utilisateur est donc : 1. Synthèse (Accueil) -> 2. Exploration ciblée (Onglets) -> 3. Info de support (À Propos). -->
-<!-- Visualization & Content Choices: 1. Synthèse Double-Profil (Accueil) -> Objectif: Comparer -> Viz: Graphique Radar (Chart.js/Canvas) -> Interaction: Survol (Tooltips) -> Justification: Visualise l'équilibre des compétences e-commerce et data, plus impactant qu'une liste. 2. Expériences Pro (Parcours) -> Objectif: Organiser/Informer -> Viz: Accordéon (HTML/Tailwind/JS) -> Interaction: Clic (Ouvrir/Fermer) -> Justification: Évite un mur de texte, permet le drill-down ciblé. 3. Compétences Langues (Compétences) -> Objectif: Informer -> Viz: Graphique à Barres Horizontal (Chart.js/Canvas) -> Interaction: Survol (Tooltips) -> Justification: Représentation visuelle simple et claire des niveaux. 4. Compétences Techniques (Compétences) -> Objectif: Organiser -> Viz: Listes de Badges (HTML/Tailwind) -> Interaction: Statique -> Justification: Méthode moderne et lisible pour lister les technologies. 5. Contacts (Header) -> Objectif: Informer -> Viz: Texte + Unicode (HTML) -> Interaction: Statique -> Justification: Évite les fichiers SVG/images. -->
+<!-- Application Structure Plan: J'ai conçu une SPA (Single Page Application) avec une navigation par onglets (Synthèse, Parccours Détaillé, Compétences, À Propos). Cette structure a été choisie au lieu d'un défilement linéaire (type CV) pour permettre aux recruteurs de cibler immédiatement l'information qui les intéresse (ex: un recruteur Shopify peut ignorer le détail du data entry). L'onglet 'Synthèse' agit comme un 'dashboard', mettant en avant la double-compétence (Shopify vs Data) via un graphique radar. Les onglets suivants permettent une exploration détaillée (drill-down) du parcours via un accordéon interactif et des compétences via des listes et un graphique. Le flux utilisateur est donc : 1. Synthèse (Accueil) -> 2. Exploration ciblée (Onglets) -> 3. Info de support (À Propos). J'ai ajouté des fonctionnalités LLM pour générer des pitchs ciblés (accueil) et des idées de projets (compétences). -->
+<!-- Visualization & Content Choices: 1. Synthèse Double-Profil (Accueil) -> Objectif: Comparer -> Viz: Graphique Radar (Chart.js/Canvas) -> Interaction: Survol (Tooltips) -> Justification: Visualise l'équilibre des compétences e-commerce et data. 2. Pitch Cible (Accueil) -> Objectif: Synthétiser -> Viz: Texte (LLM généré) -> Interaction: Saisie + Bouton LLM -> Justification: Permet au recruteur d'obtenir un résumé adapté au poste en temps réel. 3. Expériences Pro (Parcours) -> Objectif: Organiser/Informer -> Viz: Accordéon (HTML/Tailwind/JS) -> Interaction: Clic (Ouvrir/Fermer) -> Justification: Évite un mur de texte. 4. Compétences Langues (Compétences) -> Objectif: Informer -> Viz: Graphique à Barres Horizontal (Chart.js/Canvas) -> Interaction: Survol (Tooltips) -> Justification: Simple et clair. 5. Idées Projets (Compétences) -> Objectif: Projeter -> Viz: Texte (LLM généré) -> Interaction: Bouton LLM -> Justification: Montre la proactivité et les pistes de développement. -->
 <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CV Interactif - RAZAFIMAHALEO A. Feno Fitiavana</title>
+    
+    <!-- BALISES META ESSENTIELLES POUR SEO ET PARTAGE SOCIAL -->
+    <!-- Le <title> est l'élément SEO le plus important -->
+    <title>Feno Razafimahaleo - CV Interactif | Expert Shopify Product Page Maker & Data Rigueur</title>
+    
+    <!-- Description Google (Maximum 155 caractères) -->
+    <meta name="description" content="CV de Feno Razafimahaleo : Double expertise Product Page Maker Shopify (Conversion, SEO) et 9 ans de Rigueur en Dématérialisation Comptable et Traitement de Documents.">
+
+    <!-- Canonical URL (empêche le contenu dupliqué si jamais d'autres liens pointent vers le site) -->
+    <link rel="canonical" href="https://feno-razafimahaleo.github.io/">
+
+    <!-- Open Graph Protocol (pour LinkedIn, Facebook, et autres plateformes sociales) -->
+    <meta property="og:title" content="CV Interactif de Feno Razafimahaleo : Rigueur Data + Performance Shopify">
+    <meta property="og:description" content="Découvrez mon parcours et mes compétences : l'alliance unique de 9 ans de précision analytique (Data Entry) et de la dynamique commerciale (Shopify Product Page Maker).">
+    <meta property="og:url" content="https://feno-razafimahaleo.github.io/">
+    <meta property="og:type" content="profile">
+    <meta property="og:site_name" content="Portfolio Professionnel">
+    <!-- Si vous avez une image de profil ou de couverture, insérez-la ici :
+    <meta property="og:image" content="https://feno-razafimahaleo.github.io/votre-photo-de-profil.jpg"> 
+    -->
+
+    <!-- Twitter Card (pour X/Twitter) -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Feno Razafimahaleo - CV Interactif : Levier de Croissance E-commerce">
+    <meta name="twitter:description" content="Profil unique : Data Rigueur + Shopify Conversion. À l'aise avec GemPages, Kaching Bundle et la saisie comptable de précision.">
+
+
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style type="text/tailwindcss">
@@ -78,8 +104,34 @@
                     <p class="mb-6 text-gray-600">
                         Cette section de synthèse vous offre une vue d'ensemble de mon profil unique. J'allie la **rigueur analytique** de 9 ans d'expérience en traitement de données et dématérialisation comptable à la **dynamique commerciale** de la gestion e-commerce sur Shopify. Le graphique ci-dessous illustre l'équilibre de ces compétences clés, de la technique pure à l'optimisation pour la conversion.
                     </p>
-                    <div class="chart-container" style="max-width: 500px; height: 350px; max-height: 400px;">
+                    <div class="chart-container mb-8" style="max-width: 500px; height: 350px; max-height: 400px;">
                         <canvas id="radarChart"></canvas>
+                    </div>
+
+                    <div class="border-t pt-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-3 flex items-center">
+                            Générateur de Pitch Cible ✨
+                        </h3>
+                        <p class="text-sm text-gray-600 mb-3">
+                            Entrez le rôle pour lequel vous envisagez ce candidat (ex: "Product Page Specialist Shopify" ou "Data Entry Lead") pour obtenir un résumé ciblé de ses atouts.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <input type="text" id="roleInput" placeholder="Ex: Spécialiste Fiche Produit E-commerce" class="flex-grow p-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 text-sm">
+                            <button id="generatePitchBtn" class="px-4 py-2 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition duration-150 shadow-md flex items-center justify-center whitespace-nowrap">
+                                Générer le Pitch
+                            </button>
+                        </div>
+                        
+                        <div id="pitchOutput" class="mt-4 p-4 bg-blue-50 border border-blue-200 rounded-lg hidden">
+                            <h4 class="font-semibold text-blue-800 mb-2">Pitch pour <span id="targetRole"></span> :</h4>
+                            <p id="pitchText" class="text-sm text-gray-700 italic"></p>
+                        </div>
+                        <div id="pitchLoading" class="mt-4 p-4 text-sm text-blue-600 hidden">
+                            Analyse du profil en cours...
+                        </div>
+                        <div id="pitchError" class="mt-4 p-4 bg-red-100 border border-red-400 text-red-700 rounded-lg hidden">
+                            Une erreur est survenue lors de la génération du pitch. Veuillez réessayer.
+                        </div>
                     </div>
                 </div>
 
@@ -166,7 +218,7 @@
 
                         <div>
                             <h3 class="text-lg font-semibold text-gray-800 mb-4">E-commerce & Web</h3>
-                            <div class="flex flex-wrap gap-2">
+                            <div class="flex flex-wrap gap-2" id="ecommerce-skills">
                                 <span class="badge">Shopify</span>
                                 <span class="badge">GemPages / Instant</span>
                                 <span class="badge">Kaching Bundle</span>
@@ -204,6 +256,29 @@
                                 <span class="badge">Trello</span>
                                 <span class="badge">Notion</span>
                             </div>
+                        </div>
+                    </div>
+
+                    <div class="border-t pt-6 mt-8">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-3 flex items-center">
+                            Idées de Projets Shopify pour Démonstration ✨
+                        </h3>
+                        <p class="text-sm text-gray-600 mb-3">
+                            Utilisez l'IA pour générer des idées de projets de portfolio Shopify basés sur les compétences e-commerce listées ci-dessus. Cela permet de montrer des pistes de développement proactif.
+                        </p>
+                        <button id="generateProjectIdeasBtn" class="px-4 py-2 bg-green-600 text-white font-medium rounded-lg hover:bg-green-700 transition duration-150 shadow-md flex items-center justify-center whitespace-nowrap">
+                            Générer des Idées
+                        </button>
+                        
+                        <div id="ideasOutput" class="mt-4 p-4 bg-green-50 border border-green-200 rounded-lg hidden">
+                            <h4 class="font-semibold text-green-800 mb-2">Suggestions de Projets :</h4>
+                            <p id="ideasText" class="text-sm text-gray-700 italic"></p>
+                        </div>
+                        <div id="ideasLoading" class="mt-4 p-4 text-sm text-green-600 hidden">
+                            Génération des idées en cours...
+                        </div>
+                        <div id="ideasError" class="mt-4 p-4 bg-red-100 border border-red-400 text-red-700 rounded-lg hidden">
+                            Une erreur est survenue lors de la génération des idées. Veuillez réessayer.
                         </div>
                     </div>
                 </div>
@@ -254,8 +329,44 @@
     </div>
 
     <script>
+        const apiKey = "";
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+
         let radarChartInstance = null;
         let langChartInstance = null;
+        
+        const PROFILE_SUMMARY = `
+            RAZAFIMAHALEO Andrianomenjanahary Feno Fitiavana.
+            Expérience principale: 9 ans en Traitement de Données et Dématérialisation (Saisie comptable, OCR, XML/HTML, Indexation, Contrôle Qualité).
+            Compétence récente et spécialisée: Product Page Maker Shopify (Freelance) - Création de fiches produits complètes, Copywriting orienté conversion, Intégration d'assets visuels, Configuration technique (Bundles, Metafields), QA mobile et SEO technique.
+            Atouts Personnels: Rigueur, Capacité d'analyse et de synthèse, Proactif, Autonome, Honnête.
+            Compétences E-commerce: Shopify, GemPages/Instant, Kaching Bundle, Metafields, Copywriting, SEO Technique, Optimisation d'Images.
+            Compétences Data/Tech: Outils de GED, OCR, XML, HTML, Métadonnées, Indexation, Saisie Comptable, MS Office, Trello, Notion.
+        `;
+
+        // Utility function to handle fetch with exponential backoff
+        async function fetchWithBackoff(url, options, maxRetries = 5, delay = 1000) {
+            for (let i = 0; i < maxRetries; i++) {
+                try {
+                    const response = await fetch(url, options);
+                    if (!response.ok) {
+                        if (response.status === 429 && i < maxRetries - 1) {
+                            await new Promise(resolve => setTimeout(resolve, delay));
+                            delay *= 2; 
+                            continue;
+                        }
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    return response;
+                } catch (error) {
+                    if (i === maxRetries - 1) {
+                        throw error;
+                    }
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    delay *= 2; 
+                }
+            }
+        }
         
         document.addEventListener('DOMContentLoaded', () => {
 
@@ -455,7 +566,105 @@
                     });
                 }
             }
+            
+            // --- Gemini API Feature 1: Targeted Pitch Generator ---
+            const generatePitchBtn = document.getElementById('generatePitchBtn');
+            const roleInput = document.getElementById('roleInput');
+            const pitchOutput = document.getElementById('pitchOutput');
+            const pitchText = document.getElementById('pitchText');
+            const targetRoleSpan = document.getElementById('targetRole');
+            const pitchLoading = document.getElementById('pitchLoading');
+            const pitchError = document.getElementById('pitchError');
 
+            generatePitchBtn.addEventListener('click', async () => {
+                const role = roleInput.value.trim();
+                if (!role) {
+                    alert('Veuillez entrer un rôle cible pour générer le pitch.');
+                    return;
+                }
+                
+                pitchOutput.classList.add('hidden');
+                pitchError.classList.add('hidden');
+                pitchLoading.classList.remove('hidden');
+                targetRoleSpan.textContent = role;
+                
+                const systemPrompt = "Tu es un expert en recrutement. Ton objectif est de rédiger un pitch de recrutement percutant (maximum 50 mots) pour le candidat Feno Fitiavana. Tu dois synthétiser ses atouts et son double profil (data rigoureuse + e-commerce conversion) pour qu'ils correspondent au rôle spécifié par l'utilisateur. Réponds uniquement avec le pitch.";
+                
+                const userQuery = `En utilisant le profil ci-dessous, génère un pitch de 50 mots maximum pour le rôle de "${role}". PROFIL COMPLET: ${PROFILE_SUMMARY}`;
+
+                const payload = {
+                    contents: [{ parts: [{ text: userQuery }] }],
+                    systemInstruction: { parts: [{ text: systemPrompt }] },
+                };
+
+                try {
+                    const response = await fetchWithBackoff(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    
+                    const result = await response.json();
+                    const text = result.candidates?.[0]?.content?.parts?.[0]?.text || "Impossible de générer le pitch.";
+                    
+                    pitchText.textContent = text;
+                    pitchOutput.classList.remove('hidden');
+
+                } catch (error) {
+                    console.error('Gemini API Error for Pitch:', error);
+                    pitchError.classList.remove('hidden');
+                } finally {
+                    pitchLoading.classList.add('hidden');
+                }
+            });
+
+            // --- Gemini API Feature 2: Project Idea Generator ---
+            const generateProjectIdeasBtn = document.getElementById('generateProjectIdeasBtn');
+            const ideasOutput = document.getElementById('ideasOutput');
+            const ideasText = document.getElementById('ideasText');
+            const ideasLoading = document.getElementById('ideasLoading');
+            const ideasError = document.getElementById('ideasError');
+            const ecommerceSkillsElement = document.getElementById('ecommerce-skills');
+            
+            generateProjectIdeasBtn.addEventListener('click', async () => {
+                
+                ideasOutput.classList.add('hidden');
+                ideasError.classList.add('hidden');
+                ideasLoading.classList.remove('hidden');
+
+                const skills = Array.from(ecommerceSkillsElement.querySelectorAll('.badge')).map(badge => badge.textContent).join(', ');
+                
+                const systemPrompt = "Tu es un consultant en carrière e-commerce. Ton objectif est de proposer 3 idées de micro-projets concrets et réalisables sur Shopify pour un candidat ayant les compétences fournies. Chaque idée doit être concise et se concentrer sur l'amélioration de la conversion. Utilise une liste numérotée pour la réponse. Réponds uniquement avec cette liste.";
+                
+                const userQuery = `Génère 3 idées de micro-projets Shopify (portfolio/démonstration) pour quelqu'un maîtrisant ces compétences : ${skills}.`;
+
+                const payload = {
+                    contents: [{ parts: [{ text: userQuery }] }],
+                    systemInstruction: { parts: [{ text: systemPrompt }] },
+                };
+
+                try {
+                    const response = await fetchWithBackoff(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    
+                    const result = await response.json();
+                    const text = result.candidates?.[0]?.content?.parts?.[0]?.text || "Impossible de générer des idées de projets.";
+                    
+                    ideasText.innerHTML = text.replace(/\n/g, '<br>'); // Handle potential line breaks
+                    ideasOutput.classList.remove('hidden');
+
+                } catch (error) {
+                    console.error('Gemini API Error for Ideas:', error);
+                    ideasError.classList.remove('hidden');
+                } finally {
+                    ideasLoading.classList.add('hidden');
+                }
+            });
+
+            // Initial setup
             initRadarChart();
             
             const firstAccordionBtn = document.querySelector('#acc-btn-1 button');
